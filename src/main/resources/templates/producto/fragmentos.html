@@ -31,9 +31,9 @@
                         <input type="hidden" id="productoId" name="idProducto"/>
                         <input type="hidden" id="productoRutaImagen" name="rutaImagen"/>
                         <div class="mb-3">
-                            <label for="productoCategoria">[[#{producto.categoria}]]</label>
-                            <select id="productoIdCategoria" name="idCategoria" class="form-select" required>
-                                <option th:each="c : ${categorias}" th:value="${c.idCategoria}">
+                            <label for="productoProducto">[[#{producto.producto}]]</label>
+                            <select id="productoIdProducto" name="idProducto" class="form-select" required>
+                                <option th:each="c : ${productos}" th:value="${c.idProducto}">
                                     [[${c.descripcion}]]
                                 </option>
                             </select>
@@ -95,7 +95,7 @@
                                     <th>[[#{producto.existencias}]]</th>
                                     <th>[[#{producto.total}]]</th>
                                     <th>[[#{producto.imagen}]]</th>
-                                    <th>[[#{producto.categoria}]]</th>
+                                    <th>[[#{producto.producto}]]</th>
                                     <th>[[#{producto.activo}]]</th>
                                     <th></th>
                                 </tr>
@@ -111,7 +111,7 @@
                                              th:src="${p.rutaImagen}"
                                              alt="Imagen de producto"
                                              height="75"/></td>
-                                    <td>[[${p.idCategoria}]]</td>
+                                    <td>[[${p.idProducto}]]</td>
                                     <td th:text="${p.activo} ? 'Activa':'Inactiva'"></td>
                                     <td sec:authorize="hasRole('ROLE_ADMIN')">
                                         <button type="button" class="btn btn-danger"
@@ -127,7 +127,7 @@
                                                 data-modo="editar"
                                                 th:data-titulo="#{accion.actualizar}"
                                                 th:data-id="${p.idProducto}"
-                                                th:data-categoria-id="${p.idCategoria}"
+                                                th:data-producto-id="${p.idProducto}"
                                                 th:data-descripcion="${p.descripcion}"
                                                 th:data-detalle="${p.detalle}"
                                                 th:data-precio="${p.precio}"
