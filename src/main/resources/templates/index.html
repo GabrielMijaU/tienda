@@ -5,6 +5,12 @@
     <head th:replace="~{general/fragmentos :: head}"/>
     <body>
         <header th:replace="~{general/fragmentos :: header}"/>
+        
+        
+        <section th:replace="~{consultas/fragmentos :: tabs}"/> <!-- utiliza tabs de la templates.consultas fragmentos -->
+        <section th:replace="~{consultas/fragmentos :: tarjetas}"/><!-- utiliza tarjetas de la templates.consultas fragmentos -->
+        
         <footer th:replace="~{general/fragmentos :: footer}"/>
+        
     </body>
 </html>
