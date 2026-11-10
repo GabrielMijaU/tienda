@@ -58,4 +58,16 @@ public class ConsultaController {
         model.addAttribute("precioSup", precioSup);
         return "/consultas/listado";
     }
+    
+    //practica consulta para existencia usando jpql
+    @PostMapping("/consultaExistencias")
+    public String consultaExistencias(@RequestParam() Integer existenciasInf,
+            @RequestParam() Integer existenciasSup,
+            Model model) {
+        var productos = productoService.consultaExistencias(existenciasInf, existenciasSup);
+        model.addAttribute("productos", productos);
+        model.addAttribute("existenciasInf", existenciasInf);
+        model.addAttribute("existenciasSup", existenciasSup);
+        return "/consultas/listado";
+    }
 }
